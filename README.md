@@ -6,7 +6,7 @@
 
 知页是一款独立的中文桌面应用。无需登录，阅读、标记和批改都在本机完成。
 
-[下载 Mac 版](https://github.com/deeyut2007/ZhiYe/releases/download/v1.0.0/ZhiYe-macOS-arm64.zip) · [下载 Windows 版](https://github.com/deeyut2007/ZhiYe/releases/download/v1.0.0/ZhiYe-Windows-x64.zip) · [试用资料](https://github.com/deeyut2007/ZhiYe/releases/download/v1.0.0/ZhiYe-Samples.zip) · [使用与构建说明](docs/guide.md) · [所有版本](https://github.com/deeyut2007/ZhiYe/releases)
+[下载 Mac 版](https://github.com/deeyut2007/ZhiYe/releases/download/v1.1.0/ZhiYe-macOS-arm64.zip) · [下载 Windows 版](https://github.com/deeyut2007/ZhiYe/releases/download/v1.1.0/ZhiYe-Windows-x64.zip) · [试用资料](https://github.com/deeyut2007/ZhiYe/releases/download/v1.1.0/ZhiYe-Samples.zip) · [使用与构建说明](docs/guide.md) · [所有版本](https://github.com/deeyut2007/ZhiYe/releases)
 
 ![我的书桌](docs/home.png)
 
@@ -17,7 +17,7 @@
 | macOS 14 及以上，Apple 芯片 | 解压后把「知页.app」拖入「应用程序」 | 在 macOS 26.6.2 上测试过。仅有本地临时签名，未通过 Apple 公证，首次启动可能被拦截 |
 | Windows 10 / 11 x64 | 完整解压后打开 `win/ZhiYe.exe`，保留同目录下的文件 | 未签名。已检查架构、文件结构和压缩包完整性，尚未在 Windows 实机运行 |
 
-[版本页](https://github.com/deeyut2007/ZhiYe/releases/tag/v1.0.0)提供 SHA-256 校验值。请保留原始文档，定期备份本地资料库。
+[版本页](https://github.com/deeyut2007/ZhiYe/releases/tag/v1.1.0)提供 SHA-256 校验值。请保留原始文档，定期备份本地资料库。
 
 ## 从一份示例开始
 
@@ -26,6 +26,8 @@
 3. 点「导入答案」选 `03-参考答案.docx`。交卷后查看逐题得分。这份模拟卷共 6 题、20 分，也提供 PDF 版。
 
 ### 荧光笔与阅读
+
+**1.1 新增双指翻页。** 把指针放在正文上，用触控板双指左右滑动。开启自然滚动时，向左滑到下一页，向右滑回上一页。放大后如果页面比窗口宽，先平移到边缘，停一下再滑才会翻页。
 
 支持 PDF、Word（.docx）和文本。PDF 保留原页面，Word 在应用内重新排版。扫描件里的图片文字不能直接划选或拆题。
 

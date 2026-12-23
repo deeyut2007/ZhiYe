@@ -24,8 +24,8 @@ for (const info of Resource.VersionInfo.fromEntries(resources.entries)) {
       OriginalFilename: 'ZhiYe.exe',
       InternalName: 'ZhiYe',
     })
-  info.setFileVersion(1, 0, 0, 0)
-  info.setProductVersion(1, 0, 0, 0)
+  info.setFileVersion(1, 1, 0, 0)
+  info.setProductVersion(1, 1, 0, 0)
   info.outputToResourceEntries(resources.entries)
 }
 resources.outputResource(exe)

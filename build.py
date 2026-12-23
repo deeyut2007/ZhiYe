@@ -26,7 +26,7 @@ def bundle(target):
         for license in ['LICENSE','LICENSES.chromium.html']:shutil.copy(folder/license,resources)
         info=content/'Info.plist'
         props=plistlib.loads(info.read_bytes())
-        props.update(CFBundleDisplayName='知页',CFBundleName='知页',CFBundleIdentifier='cn.zhiye.study',CFBundleVersion='1',CFBundleShortVersionString='1.0.0',CFBundleDevelopmentRegion='zh_CN',LSMinimumSystemVersion='14.0',LSApplicationCategoryType='public.app-category.productivity')
+        props.update(CFBundleDisplayName='知页',CFBundleName='知页',CFBundleIdentifier='cn.zhiye.study',CFBundleVersion='2',CFBundleShortVersionString='1.1.0',CFBundleDevelopmentRegion='zh_CN',LSMinimumSystemVersion='14.0',LSApplicationCategoryType='public.app-category.productivity')
         for k in list(props):
             if k.endswith('UsageDescription') or k in ['ElectronAsarIntegrity','NSAppTransportSecurity']:del props[k]
         info.write_bytes(plistlib.dumps(props))

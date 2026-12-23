@@ -145,7 +145,7 @@ const Reader = (() => {
   }
   function controls() {
     $('#readControls').innerHTML =
-      `${tool('prev', 'prev', '上一页')}<input id="pageNum" aria-label="页码" type="number" min="1" max="${source.count}" value="${active.page + 1}"><small>/ ${source.count} 页</small>${tool('next', 'next', '下一页')}
+      `${tool('prev', 'prev', '上一页（←）')}<input id="pageNum" aria-label="页码" type="number" min="1" max="${source.count}" value="${active.page + 1}"><small title="在正文区域用触控板双指左右滑动翻页">/ ${source.count} 页</small>${tool('next', 'next', '下一页（→）')}
    <i class="divider"></i>${tool('smaller', 'minus', '缩小')}<small>${Math.round(active.zoom * 100)}%</small>${tool('larger', 'plus', '放大')}
    <i class="divider"></i>${btn('togglePen', icon('mark', 17) + '<span>荧光笔</span>', 'quiet ' + (pen < 0 ? '' : 'active'), '连续标记开关')}${picks('pen')}`
     $('[data-act=prev]').disabled = active.page === 0
@@ -175,6 +175,67 @@ const Reader = (() => {
        '<p>选中文字，点击颜色。<br>开启荧光笔后，可以连续划重点。</p></div>'
    }`
   }
+  function enableSwipe(view) {
+    // A wheel stream includes the momentum after fingers leave the trackpad.
+    // Keep its decision across page redraws, but never across documents.
+    let last = -Infinity,
+      dx,
+      dy,
+      mode,
+      direction,
+      left,
+      right
+    view.addEventListener(
+      'wheel',
+      (event) => {
+        if (view !== viewport || screen !== 'reader') return
+        if (event.timeStamp - last > 180) {
+          dx = dy = 0
+          mode = 'pending'
+          left = view.scrollLeft
+          right = view.scrollWidth - view.clientWidth - left
+        }
+        last = event.timeStamp
+        if (
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.shiftKey ||
+          event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL ||
+          event.defaultPrevented
+        ) {
+          mode = 'native'
+          return
+        }
+        if (mode === 'native') return
+        if (mode === 'done') {
+          if (event.cancelable) event.preventDefault()
+          return
+        }
+        dx += event.deltaX
+        dy += Math.abs(event.deltaY)
+        if (mode === 'pending') {
+          if (Math.max(Math.abs(dx), dy) < 8) return
+          // Decide from the starting edge so a pan can't turn into a page flip.
+          if (Math.abs(dx) < dy * 1.6 || (dx > 0 ? right : left) > 1) {
+            mode = 'native'
+            return
+          }
+          mode = 'horizontal'
+          direction = Math.sign(dx)
+        }
+        if (event.cancelable) event.preventDefault()
+        if (direction * dx < 52 || Math.abs(dx) < dy * 1.6) return
+        mode = 'done'
+        const next = active.page + direction
+        if (next < 0 || next >= source.count) return
+        searchSeq++
+        pending = null
+        turn(next)
+      },
+      { passive: false },
+    )
+  }
   async function open(doc, mark, ready) {
     const src =
       ready ||
@@ -195,6 +256,7 @@ const Reader = (() => {
     appRoot.innerHTML = `<section class="workspace"><header class="bar">${tool('nav:books', 'prev', '返回资料库')}<strong>${esc(doc.title)}</strong><div class="grow"></div><small id="saved">自动记忆位置</small>${tool('findInBook', 'search', '在资料中查找')}${btn('drawer', icon('panel', 16) + '重点', 'soft')}</header>
    <div id="readControls" class="row"></div><div class="row" id="searchReader" hidden><input type="search" id="term" placeholder="在全文中查找，回车到下一处" aria-label="全文查找"><small id="findCount"></small>${tool('findPrev', 'prev', '上一处')}${tool('findNext', 'next', '下一处')}${tool('findClose', 'close', '关闭查找')}</div><div class="reading"><div id="viewport" tabindex="0"></div><aside id="annotations" ${drawer ? '' : 'hidden'}></aside></div></section>`
     viewport = $('#viewport')
+    enableSwipe(viewport)
     $('#term').onkeydown = (e) => {
       if (e.key === 'Enter') {
         e.preventDefault()
@@ -286,6 +348,7 @@ const Reader = (() => {
       return
     }
     active.page = i
+    viewport.scrollLeft = 0
     active.ratio = 0
     active.offset = 0
     save()

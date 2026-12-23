@@ -674,6 +674,7 @@ dialog.wide {
 #viewport {
   padding: 20px;
   overflow-anchor: none;
+  overscroll-behavior-x: none;
 }
 #viewport:focus {
   outline: none;
