@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval';worker-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data: blob:; style-src 'self' 'unsafe-inline';connect-src 'self' blob:;base-uri 'none';object-src 'none';form-action 'none'"
+    />
+    <title>知页</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="fflate.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="documents.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer src="reader.js"></script>
+    <script defer src="exam.js"></script>
+  </head>
+  <body>
+    <div id="drag"></div>
+    <div id="app"></div>
+    <dialog></dialog>
+    <div id="tools" hidden></div>
+    <div id="toast" role="status"></div>
+    <div id="busy" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+node_modules/
+build/
+zqa-*/
+library-v1/
+__pycache__/
+.env
+.env.*
